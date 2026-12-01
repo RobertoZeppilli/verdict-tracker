@@ -180,17 +180,17 @@ test("the Italian page keeps its switches at 320px", async ({ page }) => {
   if (box) expect(box.x + box.width).toBeLessThanOrEqual(320);
 });
 
-// The two zones of the page (#194). What is asserted is the structure, not the pixels: an `h2` per
+// The zones of the page (#194, #69). What is asserted is the structure, not the pixels: an `h2` per
 // zone, `h3` inside, and nothing below that. A heading level is assistive reading (WCAG 2.2 AA,
 // 1.3.1), so a fourth level creeping back in is a regression a test should catch.
-test("the page is three zones, with headings that stop at the third level", async ({ page }) => {
+test("the page is four zones, with headings that stop at the third level", async ({ page }) => {
   await page.goto("/settings");
 
   // Scoped to `main`: the foot of every page carries headings of its own, the language picker
   // among them (ADR 0008), and they are not the structure of this page.
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Settings");
-  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Language", "Notifications", "Obsidian"]);
+  await expect(main.getByRole("heading", { level: 2 })).toHaveText(["Language", "Notifications", "Obsidian", "package.json"]);
   // The 22px of the zone titles is the token `--text-headline` (#244), read off the element so the
   // test says what the reader sees and not which class was written.
   const size = await main

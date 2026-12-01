@@ -3,9 +3,11 @@ import { connection } from "next/server";
 import { SiteHeader } from "@/components/site-header";
 import { serverEnv } from "@/env/server";
 import { vaultDir } from "@/lib/run-detection";
+import { importVersions, readProject } from "@/lib/import-project";
 import { saveVault } from "@/lib/save-vault";
 import { sendWebhookTest } from "@/lib/send-webhook-test";
 import { getDatabase } from "@/modules/db/server";
+import { ProjectImport } from "@/modules/follows/ui";
 import { getTranslator } from "@/modules/i18n/server";
 import { LocalePicker } from "@/modules/i18n/ui";
 import { readLastVaultWrite, readNotificationSettings } from "@/modules/notifications/server";
@@ -40,7 +42,7 @@ export default async function SettingsPage() {
       <main id="content" className="mx-auto max-w-content px-4 pt-5 pb-8 sm:px-5 sm:pt-6">
         <h1 className="font-mono text-band text-text">{t("settings.title")}</h1>
         <p className="mt-3 max-w-prose font-sans text-body text-text-muted">{t("settings.intro")}</p>
-        {/* The three zones of the page (#194, #244): Language, Notifications and Obsidian, each an
+        {/* The four zones of the page (#194, #244, #69): Language, Notifications, Obsidian and package.json, each an
             `h2` at Headline scale over its own rule with a sentence of what it is for, `h3` at Title
             scale inside and nothing below that. The `h1` takes Band title scale to stay above them. The two language choices live in
             the same zone because they are the same matter -- one is the language of the page, which
@@ -77,6 +79,14 @@ export default async function SettingsPage() {
           save={saveVault}
           t={t}
         />
+        {/* The package.json import (#69): a faster way to fill the Version in use, nothing more. */}
+        <section aria-labelledby="import" className="mt-8 max-w-measure border-t border-rule pt-4">
+          <h2 id="import" className="font-sans text-headline font-semibold text-text">
+            {t("settings.import.title")}
+          </h2>
+          <p className="mt-2 max-w-prose font-sans text-body text-text-muted">{t("settings.import.intro")}</p>
+          <ProjectImport read={readProject} apply={importVersions} />
+        </section>
       </main>
     </>
   );
