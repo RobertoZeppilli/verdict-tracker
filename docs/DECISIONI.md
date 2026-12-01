@@ -81,7 +81,7 @@ primo numero non confondibile con un bot, e quel numero adesso non c'è.
 | **Catalogo** curato | Gli Sviluppatori seguono solo Tecnologie del Catalogo. I pacchetti fuori catalogo diventeranno **Richieste di tecnologia** (post-MVP). | [0002](./adr/0002-catalogo-curato.md) |
 | Una Release per Versione | Anche se più **Fonti** osservano la stessa Versione. | — |
 | **Versione in uso** dichiarata a mano | Decisa il 2026-09-29. Lo Sviluppatore dichiara, per ogni Tecnologia che segue, la Versione che usa; l'app non la osserva e non la verifica mai. È quello che rende il giudizio **Intervento richiesto** una risposta alla domanda vera ("io sono indietro di quanto?") invece di un'etichetta uguale per tutti: oggi la Versione di partenza si scrive a mano nel **Cammino di upgrade** e si perde a ogni visita. Entra nell'MVP **prima della revisione del design**, perché cambia che cosa la Dashboard deve dire per prima. Una dichiarazione ferma invecchia in silenzio: ogni conto che ci si appoggia dice da quando lo è. | — |
-| Import di `package.json` dopo il lancio | Decisa il 2026-09-29, e conferma la riga "Fuori dall'MVP". Non aggiunge nessuna regola: è solo un modo più veloce di riempire la **Versione in uso**, quindi è additivo e non blocca niente. Aspetta per tre ragioni: è una fetta vera (mappatura nome del pacchetto → Tecnologia, monorepo, `dependencies` contro `devDependencies`, manifest contro lockfile); va deciso che fare delle dipendenze fuori dal **Catalogo**; e con un Catalogo di 37 Tecnologie un `package.json` vero verrebbe riconosciuto per una riga su otto, facendo leggere l'app come incompleta invece che curata. Diventa convincente quando il Catalogo è grande. | — |
+| Import di `package.json` (#69) | Decisa il 2026-09-29 per dopo il lancio, **rimessa prima del lancio il 2026-10-21** e risolta il 2026-12-01. Non aggiunge nessuna regola: è un modo più veloce di riempire la **Versione in uso**. Le tre domande dell'attesa: (1) **la fetta**: lo Sviluppatore indica la cartella di un progetto; il server, che con l'ADR 0011 è la sua macchina, legge il `package.json` e, per i soli pacchetti del **Catalogo**, la versione installata in `node_modules/<pacchetto>/package.json`, che è esatta e non chiede di leggere tre formati di lockfile; se il pacchetto non è installato prende il minimo del range (`^18.2.0` → `18.2.0`). Il pacchetto si riconosce dal nome esatto della **Fonte** `npm` di rilevamento della **Tecnologia**, mai per somiglianza: `@types/react` non è React. `dependencies` e `devDependencies` contano insieme; un monorepo si importa una cartella alla volta. (2) **le dipendenze fuori dal Catalogo** si contano e si elencano in un elenco chiuso; non diventano **Richieste di tecnologia**, che restano fuori dall'MVP. (3) **quando conviene**: misurato sul `package.json` di questo progetto, 7 dipendenze dirette su 28 sono nel Catalogo, una su quattro e non una su otto; per questo l'import dice sempre quante righe ha riconosciuto e quante no, invece di farsi leggere come incompleto. Una **Tecnologia** riconosciuta e non seguita si propone da seguire. Niente si salva prima della conferma, una **Versione in uso** già dichiarata e diversa non si sovrascrive senza che lo Sviluppatore la spunti, e del manifesto non resta niente oltre il campo riempito. | — |
 | Ruoli delle Fonti | Una Fonte **rileva** le Versioni (npm, tag GitHub, PyPI) o **fornisce le Note di rilascio** (GitHub Releases, `CHANGELOG.md`). Formato dei tag e percorso del changelog configurati per Fonte. | — |
 | Niente Sintesi senza Note | Se mancano le **Note di rilascio**, la Sintesi è _Non disponibile_; non si generano sintesi dal solo numero di versione. Niente scraping dei blog nell'MVP. | — |
 | **Anteprime** nell'MVP | Beta e rc sono Release con Rilevanza `preview`; la Sintesi solo per la prima Anteprima di una nuova major. Canary, nightly ed experimental esclusi dal Rilevamento. | — |
@@ -230,7 +230,7 @@ primo numero non confondibile con un bot, e quel numero adesso non c'è.
 
 ## Fuori dall'MVP
 
-CSS/W3C · Richieste di tecnologia · scanner di `package.json` · traduzioni delle
+CSS/W3C · Richieste di tecnologia · traduzioni delle
 Sintesi · pannello di amministrazione · scraping dei blog.
 
 ⚠️ **Tre cose sono uscite da questa riga il 2026-10-21 e il 2026-10-22, per scelta dell'utente**, e
@@ -239,7 +239,7 @@ Slack e via email**, i **pagamenti** e lo **stato "Visto"**. Le Notifiche perch�
 traccia le Release e non avvisa obbliga a tornare sul sito, i pagamenti perché i canali esterni erano
 Pro e la loro prova doveva poter scadere, il Visto perché è il contatore della campanella. I
 pagamenti sono rientrati qui, e per sempre, con l'ADR 0011: non c'è niente da comprare. Lo scanner
-di `package.json` resta qui finché la #69 non è decisa.
+di `package.json` è uscito il 2026-12-01 (#69).
 
 ## Aperto
 

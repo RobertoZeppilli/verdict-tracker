@@ -5,3 +5,4 @@ export { CurrentVersionField } from "./current-version-field";
 export { TechnologyFollow } from "./technology-follow";
 export { TechnologyScope } from "./technology-scope";
 export { TechnologiesPage } from "./technologies-page";
+export { ProjectImport } from "./project-import";

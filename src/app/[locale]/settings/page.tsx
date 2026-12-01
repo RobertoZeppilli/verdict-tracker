@@ -3,9 +3,11 @@ import { connection } from "next/server";
 import { SiteHeader } from "@/components/site-header";
 import { serverEnv } from "@/env/server";
 import { vaultDir } from "@/lib/run-detection";
+import { importVersions, readProject } from "@/lib/import-project";
 import { saveVault } from "@/lib/save-vault";
 import { sendWebhookTest } from "@/lib/send-webhook-test";
 import { getDatabase } from "@/modules/db/server";
+import { ProjectImport } from "@/modules/follows/ui";
 import { getTranslator } from "@/modules/i18n/server";
 import { LocalePicker } from "@/modules/i18n/ui";
 import { readLastVaultWrite, readNotificationSettings } from "@/modules/notifications/server";
@@ -77,6 +79,14 @@ export default async function SettingsPage() {
           save={saveVault}
           t={t}
         />
+        {/* The package.json import (#69): a faster way to fill the Version in use, nothing more. */}
+        <section aria-labelledby="import" className="mt-8 max-w-measure border-t border-rule pt-4">
+          <h2 id="import" className="font-sans text-headline font-semibold text-text">
+            {t("settings.import.title")}
+          </h2>
+          <p className="mt-2 max-w-prose font-sans text-body text-text-muted">{t("settings.import.intro")}</p>
+          <ProjectImport read={readProject} apply={importVersions} />
+        </section>
       </main>
     </>
   );

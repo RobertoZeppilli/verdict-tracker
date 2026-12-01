@@ -4,6 +4,13 @@ export {
   type Follow,
 } from "./domain/current-version";
 export {
+  type ImportEntry,
+  type Imported,
+  type ImportPreview,
+  type ImportRow,
+  type VersionOrigin,
+} from "./domain/manifest-import";
+export {
   CATALOG_LAYOUTS,
   CATALOG_SORTS,
   catalogCount,
