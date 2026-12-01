@@ -46,7 +46,7 @@ function generate(writer: SummaryWriter, options: { maxCount?: number } = {}) {
   return generatePendingSummaries(db, writer, { ...options, model: MODEL, technologyIds: [technologyId] });
 }
 
-// The Messages API as the tests see it: it answers from `respond` and remembers whom it was asked for.
+// The model as the tests see it: it answers from `respond` and remembers whom it was asked for.
 function fakeWriter(respond: (request: SummaryRequest) => SummaryResult): SummaryWriter & { sent: string[] } {
   const sent: string[] = [];
   const writer = async (request: SummaryRequest) => {

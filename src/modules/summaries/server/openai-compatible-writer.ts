@@ -3,7 +3,7 @@ import { SummaryContentSchema } from "../domain/summary-content";
 import type { SummaryRequest, SummaryResult, SummaryWriter } from "../domain/summary-writer";
 
 // Issue #280: one writer for every model that speaks the chat completions of OpenAI: Ollama on
-// `http://localhost:11434/v1` and the remote providers alike. Same contract as the Anthropic one.
+// `http://localhost:11434/v1` and the remote providers alike. Same contract as the fake in the tests.
 
 // The cap on the answer, and what a declared context keeps free for it.
 export const MAX_OUTPUT_TOKENS = 8_000;

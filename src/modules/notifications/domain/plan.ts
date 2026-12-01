@@ -20,7 +20,7 @@ export type PlanInput = {
   followed: readonly string[];
   // Only the rows actually saved; everything absent is the declared starting point.
   preferences: readonly Preference[];
-  // `verdict-tracker sync --notify` with no Anthropic key (issue #218, `docs/DECISIONI.md`): a
+  // `verdict-tracker sync --notify` with no model configured (issue #218, `docs/DECISIONI.md`): a
   // Summary that cannot arrive is not waited for, and the Notification says it is missing.
   withoutSummary?: boolean;
 };

@@ -4,7 +4,7 @@ import { getDatabase } from "@/modules/db/server";
 import { backfillNotes, createSourceAdapters } from "@/modules/detection/server";
 
 // Issue #80, run by hand (it was `/api/jobs/notes/backfill` until #213 took the job secret away). It
-// asks GitHub and the changelogs, never Anthropic, and it cannot queue a Summary, so it does not spend.
+// asks GitHub and the changelogs, never the model, and it cannot queue a Summary, so it does not spend.
 // `--apply` writes; without it the run is a dry run that reports what it would fill.
 // `--technology <slug>` narrows it to one Technology, which is also how a rate-limited run is resumed.
 // shortcut: a running app keeps its cached Release pages until the next Detection revalidates them.

@@ -73,7 +73,7 @@ export function SummaryStatusBlock({
 }: {
   release: ReleaseDetail;
   hasGitHub: boolean;
-  /** Whether this copy has an Anthropic key to write Summaries with. */
+  /** Whether this copy has a model to write Summaries with (`VERDICT_MODEL`). */
   hasKey: boolean;
   t: Translator;
 }) {
