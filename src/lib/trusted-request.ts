@@ -1,5 +1,5 @@
 // Whether a request comes from Verdict itself (issue #239, rule in docs/DECISIONI.md): with no login
-// and the Developer's own Anthropic key behind it, any page open in the browser could otherwise start
+// and the Developer's own model behind it, any page open in the browser could otherwise start
 // a Detection or a Summary, by posting to `localhost` (CSRF) or through a domain of its own that
 // resolves to `127.0.0.1` (DNS rebinding, which the Host header gives away).
 export type RequestFacts = {

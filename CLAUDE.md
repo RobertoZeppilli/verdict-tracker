@@ -3,15 +3,13 @@
 # release-tracker
 
 App **open source** che traccia le Release delle Tecnologie di un Catalogo curato e ne genera
-Sintesi con l'AI. Gira sul computer di chi la usa (`npx verdict-tracker`), con la sua chiave
-Anthropic e i dati in un file SQLite. Non si vende, non ha account, lo Sviluppatore è uno solo
+Sintesi con l'AI. Gira sul computer di chi la usa (`npx verdict-tracker`), con il suo modello
+(Ollama di default) e i dati in un file SQLite. Non si vende, non ha account, lo Sviluppatore è uno solo
 (**ADR 0011**). Parla con l'utente **in italiano**.
 
-⚠️ **Conversione in corso**, issue in quest'ordine: #212 → #213 → #217 → #214 → #218 → #221 → #222 → #216.
 La produzione è una **vetrina statica** (#215): `pnpm build` è l'app che si installa,
-`pnpm build:static` il sito che Vercel serve. Vercel non fa deploy (`deploymentEnabled: false`)
-fino alla fine della conversione. Il database di produzione non esiste più (#222): i dati iniziali
-sono il `verdict.db` allegato alla Release di GitHub.
+`pnpm build:static` il sito che Vercel serve. Non c'è un database di produzione (#222): i dati
+iniziali sono il `verdict.db` allegato alla Release di GitHub.
 
 ## Da dove partire
 
@@ -37,7 +35,7 @@ sono il `verdict.db` allegato alla Release di GitHub.
 - **Tipi** dagli schemi Zod; niente `any` né cast non validati; file sotto ~200 righe.
 - **shadcn/ui**: solo primitivi, ristilizzati sui token di `DESIGN.md`; mai card, badge, ombre o
   raggi di default.
-- **Nessuna chiamata esterna dal client**: GitHub, npm e Anthropic solo dal server.
+- **Nessuna chiamata esterna dal client**: GitHub, npm e il modello solo dal server.
 - **Accessibilità** WCAG 2.2 AA; dark mode di default.
 - Rispetta "Fuori dall'MVP" in `docs/DECISIONI.md`. Una regola di dominio nuova va fissata in
   `GLOSSARY.md` o in un ADR prima di codificarla.

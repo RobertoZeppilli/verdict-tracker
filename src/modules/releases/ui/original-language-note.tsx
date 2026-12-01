@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, type Locale, type Translator } from "@/modules/i18n";
 // Release page is read in two languages, and ADR 0008 asks it to **declare that instead of letting
 // the reader discover it**: the Release Notes are the original text of the project, kept character
 // for character so every claim of a Summary points at the line it was read from, and the Summaries
-// stay in English because translating them would be one more call to Anthropic per Release.
+// stay in English because translating them would be one more call to the model per Release.
 // It carries no ink and no surface: a page in two languages is a fact about the page, not a fault of
 // it (DESIGN.md, the `note:` prefix).
 // Nothing is said on the English pages, where there are not two languages to tell apart, and

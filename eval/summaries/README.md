@@ -2,7 +2,7 @@
 
 Serve a rispondere a una domanda sola: **questa versione del prompt, su questo modello, produce
 Sintesi di cui ci si può fidare?** Si rilancia con `pnpm summary:eval` (`--dry` elenca i casi senza
-chiamare Anthropic né spendere), e ogni giro lascia un report in `reports/`, confrontabile con
+chiamare il modello né spendere), e ogni giro lascia un report in `reports/`, confrontabile con
 quelli dei giri precedenti.
 
 `--model <id>` lancia il set su un modello diverso da quello dell'app, che è il modo di confrontare

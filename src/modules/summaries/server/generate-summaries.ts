@@ -26,7 +26,7 @@ const STALE_AFTER_MS = 15 * 60 * 1000;
 
 type Outcome = { status: "ready"; content: string } | { status: "failed"; reason: string } | { status: "pending" };
 
-// The pending Summaries, written one by one through the Messages API (ADR 0011) while the run waits.
+// The pending Summaries, written one by one through the configured model (ADR 0011) while the run waits.
 // shortcut: one request at a time; with many pending Releases this is minutes, and running a few
 // in parallel is the upgrade if the first update of a large Catalog proves too slow.
 export async function generatePendingSummaries(

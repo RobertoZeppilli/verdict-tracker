@@ -18,5 +18,5 @@ body:
   - type: textarea
     attributes:
       label: Terminal output
-      description: Leave out your Anthropic key and webhook URL.
+      description: Leave out your model key and webhook URL.
       render: text
