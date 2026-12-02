@@ -1,4 +1,4 @@
-# verdict-tracker
+# Verdict
 <img width="1024" height="288" alt="verdict-wordmark-1024x288" src="https://github.com/user-attachments/assets/aac9a6cd-d720-4443-8d7b-3720f3d011f8" />
 
 
