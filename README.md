@@ -1,4 +1,6 @@
 # verdict-tracker
+<img width="1024" height="288" alt="verdict-wordmark-1024x288" src="https://github.com/user-attachments/assets/aac9a6cd-d720-4443-8d7b-3720f3d011f8" />
+
 
 Verdict follows the releases of the technologies in your stack and gives each one a single verdict:
 whether it asks something of you, what breaks, and how to migrate. Every claim points at the line of
